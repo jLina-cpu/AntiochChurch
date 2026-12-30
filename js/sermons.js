@@ -24,6 +24,72 @@
 
 const SERMONS = [
   {
+    zh:         '我以為祂跟我們在一起',
+    en:         'I Thought He Was With Us',
+    speaker:    '郭毓安牧師',
+    speaker_en: 'Pastor Andy Guo',
+    date:       '2026-12-27',
+    ref:        '',
+    desc_zh:    '安提阿教會2026年12月27日主日崇拜講道。',
+    desc_en:    'Antioch Church Sunday worship sermon, December 27, 2026.',
+    youtube:    'https://youtu.be/5thsl4Sf_T4?si=5WL1YsxMm6BuZ8DI'
+  },
+  {
+    zh:         '你要痊癒嗎？',
+    en:         'Do You Want to Be Healed?',
+    speaker:    '郭毓安牧師',
+    speaker_en: 'Pastor Andy Guo',
+    date:       '2026-12-20',
+    ref:        '',
+    desc_zh:    '安提阿教會2026年12月20日主日崇拜講道。',
+    desc_en:    'Antioch Church Sunday worship sermon, December 20, 2026.',
+    youtube:    'https://youtu.be/NtlhUSvmkTs?si=7isL91kHKaGY0Xsg'
+  },
+  {
+    zh:         '我們如何擁有屬靈的眼光？',
+    en:         'How Do We Gain Spiritual Sight?',
+    speaker:    '郭毓安牧師',
+    speaker_en: 'Pastor Andy Guo',
+    date:       '2026-12-13',
+    ref:        '',
+    desc_zh:    '安提阿教會2026年12月13日主日崇拜講道。',
+    desc_en:    'Antioch Church Sunday worship sermon, December 13, 2026.',
+    youtube:    'https://youtu.be/p42m-Cn_UDs?si=5vpUh0HENdm6rMQU'
+  },
+  {
+    zh:         '看哪！你們的上帝',
+    en:         'Here Is Your God',
+    speaker:    '郭毓安牧師',
+    speaker_en: 'Pastor Andy Guo',
+    date:       '2026-12-06',
+    ref:        '',
+    desc_zh:    '安提阿教會2026年12月6日主日崇拜講道。',
+    desc_en:    'Antioch Church Sunday worship sermon, December 6, 2026.',
+    youtube:    'https://youtu.be/e690dhotP18?si=bQ3dcJxzupLYDpc-'
+  },
+  {
+    zh:         '我知道我在等誰？',
+    en:         'I Know Who I Am Waiting For',
+    speaker:    '郭毓安牧師',
+    speaker_en: 'Pastor Andy Guo',
+    date:       '2026-11-29',
+    ref:        '',
+    desc_zh:    '安提阿教會2026年11月29日主日崇拜講道。',
+    desc_en:    'Antioch Church Sunday worship sermon, November 29, 2026.',
+    youtube:    'https://youtu.be/fs_naXwo73Q?si=9SXlBkf08rABJnpz'
+  },
+  {
+    zh:         '人類在宇宙中的意義',
+    en:         'The Significance of Humanity in the Universe',
+    speaker:    '郭毓安牧師',
+    speaker_en: 'Pastor Andy Guo',
+    date:       '2026-11-22',
+    ref:        '',
+    desc_zh:    '安提阿教會2026年11月22日主日崇拜講道。',
+    desc_en:    'Antioch Church Sunday worship sermon, November 22, 2026.',
+    youtube:    'https://youtu.be/PRTkW0lJvPE?si=hIk0jZ0nyuyjajSQ'
+  },
+  {
     zh:         '雅各的信仰之旅',
     en:         "Jacob's Faith Journey",
     speaker:    '郭毓安牧師',
@@ -312,7 +378,7 @@ function ensureModal() {
         <button id="yt-close" aria-label="Close">✕</button>
       </div>
       <div id="yt-iframe-wrap">
-        <iframe id="yt-iframe" src="" frameborder="0"
+        <iframe id="yt-iframe" src="" frameborder="0" referrerpolicy="strict-origin-when-cross-origin"
           allow="autoplay; encrypted-media; picture-in-picture"
           allowfullscreen title="Sermon video">
         </iframe>
