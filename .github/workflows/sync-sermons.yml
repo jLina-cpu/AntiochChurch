@@ -1,0 +1,88 @@
+# Adds new sermons from the church YouTube channel, then publishes the site.
+# The work is done by scripts/sync-sermons.mjs. See README.md for how to use it.
+name: Sync sermons from YouTube
+
+on:
+  schedule:
+    - cron: "17 */3 * * *" # every 3 hours
+
+  # When a sermon is corrected by hand, refresh the featured sermon to match.
+  push:
+    branches: ["main"]
+    paths: ["js/sermons.js"]
+
+  # Leave the form empty to check the channel now, or fill it in to add one sermon.
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "YouTube link (leave empty to just check the channel)"
+      date:
+        description: "Sermon date, YYYY-MM-DD (if not in the video title)"
+      title_zh:
+        description: "Chinese title (if different from the video title)"
+      title_en:
+        description: "English title (if different from the video title)"
+      speaker_zh:
+        description: "Speaker in Chinese (default 郭毓安牧師)"
+      speaker_en:
+        description: "Speaker in English (default Pastor Andy Guo)"
+
+permissions:
+  contents: write # save the new sermon
+  actions: write # start the deploy workflow
+  issues: write # ask for a review when a title is unclear
+
+concurrency:
+  group: sync-sermons
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NOTICES_FILE: ${{ github.workspace }}/../notices.json
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check for new sermons
+        id: sync
+        env:
+          SERMON_URL: ${{ inputs.url }}
+          SERMON_DATE: ${{ inputs.date }}
+          SERMON_TITLE_ZH: ${{ inputs.title_zh }}
+          SERMON_TITLE_EN: ${{ inputs.title_en }}
+          SERMON_SPEAKER_ZH: ${{ inputs.speaker_zh }}
+          SERMON_SPEAKER_EN: ${{ inputs.speaker_en }}
+        run: node scripts/sync-sermons.mjs
+
+      - name: Save and publish
+        env:
+          MESSAGE: ${{ steps.sync.outputs.message }}
+        run: |
+          git add js/sermons.js index.html pages/sermons.html
+          if git diff --cached --quiet; then
+            echo "Nothing new to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "$MESSAGE"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made by a workflow does not start other workflows by itself.
+          gh workflow run static.yml --ref main
+
+      - name: Ask for a review of unclear videos
+        run: |
+          existing=$(gh issue list --state all --limit 1000 --json title --jq '.[].title')
+          jq -c '.[]' "$NOTICES_FILE" | while read -r notice; do
+            title=$(jq -r .title <<< "$notice")
+            if grep -Fxq -- "$title" <<< "$existing"; then continue; fi
+            jq -r .body <<< "$notice" | gh issue create --title "$title" --assignee "$GITHUB_REPOSITORY_OWNER" --body-file -
+          done

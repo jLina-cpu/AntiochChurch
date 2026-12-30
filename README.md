@@ -1,5 +1,24 @@
 # AntiochChurch
 
+## Automatic sermons from YouTube
+
+The `Sync sermons from YouTube` workflow checks the church's YouTube channel every
+3 hours. When a new sermon is up, it adds it to `js/sermons.js`, updates the featured
+sermon on the homepage and sermon page, and publishes the site.
+
+- **Video titles** should look like `2026.12.27 中文標題 | English Title`. The date must
+  be the Sunday of the sermon.
+- **Unclear videos** (no date, not a Sunday, wrong year, a date already on the site) are
+  not added. The workflow opens a GitHub issue instead. Close it if the video is not a
+  sermon.
+- **Guest speakers and typos:** the speaker is always set to Pastor Andy Guo. Edit the
+  entry in `js/sermons.js` on `main` to correct anything; the automation never
+  overwrites existing entries, and the featured sermon updates to match.
+- **Adding one by hand:** Actions → Sync sermons from YouTube → Run workflow, then paste
+  the YouTube link. Leave the link empty to check the channel right away.
+- **Never add a video:** put its ID in `IGNORED_VIDEOS` in `scripts/sync-sermons.mjs`.
+  Do this too if you delete a recent sermon, or it will be added again.
+
 ## WhatsApp push notifications
 
 The `WhatsApp push notification` GitHub Actions workflow sends an approved WhatsApp

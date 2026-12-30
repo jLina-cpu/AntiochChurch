@@ -504,10 +504,10 @@
 
     <div class="sf-grid reveal">
       <!-- Thumbnail / play area -->
-      <div class="sf-thumb" onclick="openSermon(0)" role="button"
-           tabindex="0" aria-label="Play latest sermon"
+      <div class="sf-thumb" data-sermon="play" onclick="openSermon(0)" role="button"
+           tabindex="0" aria-label="Play latest sermon: I Thought He Was With Us"
            onkeydown="if(event.key==='Enter')openSermon(0)">
-        <img src="https://img.youtube.com/vi/5thsl4Sf_T4/hqdefault.jpg" alt="我以為祂跟我們在一起"/>
+        <img data-sermon="image" src="https://img.youtube.com/vi/5thsl4Sf_T4/hqdefault.jpg" alt="Latest sermon: I Thought He Was With Us"/>
         <button class="sf-play-btn" aria-label="Watch on YouTube">
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M8 5v14l11-7z"/>
@@ -530,20 +530,16 @@
           <span data-en>Latest Message · 最新講道</span>
         </div>
         <div class="sf-title">
-          <span data-zh>我以為祂跟我們在一起</span>
-          <span data-en>I Thought He Was With Us</span>
+          <span data-zh data-sermon="title-zh">我以為祂跟我們在一起</span>
+          <span data-en data-sermon="title-en">I Thought He Was With Us</span>
         </div>
         <div class="sf-meta">
-          <span data-zh>郭毓安牧師 · 2026年12月27日</span>
-          <span data-en>Pastor Andy Guo · December 27, 2026</span>
+          <span data-zh data-sermon="meta-zh">郭毓安牧師 · 2026年12月27日</span>
+          <span data-en data-sermon="meta-en">Pastor Andy Guo · December 27, 2026</span>
         </div>
         <div class="sf-desc">
-          <span data-zh>
-            安提阿教會2026年12月27日主日崇拜講道。
-          </span>
-          <span data-en>
-            Antioch Church Sunday worship sermon, December 27, 2026.
-          </span>
+          <span data-zh data-sermon="desc-zh">安提阿教會2026年12月27日主日崇拜講道。</span>
+          <span data-en data-sermon="desc-en">Antioch Church Sunday worship sermon, December 27, 2026.</span>
         </div>
         <button class="btn btn--gold" onclick="openSermon(0)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="white" style="flex-shrink:0">
